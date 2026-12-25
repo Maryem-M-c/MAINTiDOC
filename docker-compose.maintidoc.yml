@@ -1,0 +1,33 @@
+# Optionnel : utilise le conteneur Qdrant EXISTANT, sans le remplacer.
+# Exécuter uniquement après arrêt des applications Python locales.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.maintidoc
+    working_dir: /app
+    command: python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers 1
+    env_file: .env
+    environment:
+      QDRANT_URL: http://host.docker.internal:6333
+      MAINTIDOC_MODEL_CACHE: /app/models/huggingface
+      MAINTIDOC_DEBUG: "0"
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+  streamlit:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.maintidoc
+    working_dir: /app
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0
+    environment:
+      MAINTIDOC_API_URL: http://api:8000
+    volumes:
+      - ./app:/app/app:ro
+      - ./eval:/app/eval:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api

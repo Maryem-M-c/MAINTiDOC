@@ -1,0 +1,9 @@
+# À copier vers .dockerignore uniquement si souhaité.
+.env
+venv
+.venv
+models
+data
+logs
+.git
+qdrant*

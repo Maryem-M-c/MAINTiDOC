@@ -1,0 +1,20 @@
+manuel_moteur_a:
+  title: "ABB - Manuel des moteurs basse tension"
+  version: "1.0"
+  equipment_family: "moteur"
+  primary_lang: "fr"
+  allowed_groups: ["techniciens", "responsables"]
+
+manuel_pompe_a:
+  title: "PACO PIP - Pompe industrielle (0,5 à 1 HP)"
+  version: "1.0"
+  equipment_family: "pompe"
+  primary_lang: "en"
+  allowed_groups: ["techniciens", "responsables"]
+
+manuel_pompe_b:
+  title: "PACO PIP - Pompe industrielle (1,5 à 2 HP)"
+  version: "1.0"
+  equipment_family: "pompe"
+  primary_lang: "en"
+  allowed_groups: ["responsables"]   # volontairement restreint pour tester le contrôle d'accès

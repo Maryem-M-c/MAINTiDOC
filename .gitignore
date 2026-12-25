@@ -1,0 +1,46 @@
+
+# Environnement Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Variables sensibles
+.env
+.env.*
+!.env.example
+
+# Modèles téléchargés
+models/
+
+# Données Qdrant
+qdrant_data/
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+.streamlit/secrets.toml
+
+# Fichiers temporaires
+*.log
+.DS_Store
+
+data/pdfs/
+data/chunks.json
+data/extracted_pages.json
+# Données locales et résultats sensibles
+logs/
+_backup_maintidoc_final/
+qdrant_data_backup/
+qdrant_data_corrompu/
+data/mcp_tickets.json*
+mlruns/
+
+.venv_mlflow/
+mlflow.db*
+data/*
+!data/documents_meta.yaml
+eval/*.json
+eval/previews/
+*_backup.py
+*_before_*.py
